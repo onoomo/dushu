@@ -191,8 +191,9 @@ class MainActivity : AppCompatActivity() {
     private fun decodeSampledBitmap(path: String): Bitmap {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(path, bounds)
-        val targetW = maxOf(1, binding.topImage.width)
-        val targetH = maxOf(1, binding.topImage.height)
+        val dm = resources.displayMetrics
+        val targetW = if (binding.topImage.width > 0) binding.topImage.width else dm.widthPixels
+        val targetH = if (binding.topImage.height > 0) binding.topImage.height else dm.heightPixels / 3
         val scale = maxOf(bounds.outWidth / targetW, bounds.outHeight / targetH, 1)
         return BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = scale })
             ?: throw IllegalArgumentException("无法解码图片")

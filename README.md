@@ -67,6 +67,12 @@ APK 为 ARM 平台、targetSdk 23（Android 6.0）、签名 `SANNIO`。反编译
 
 > 仓库已包含 Gradle 8.7 Wrapper。首次运行会自动下载 Gradle 发行版，请确保网络通畅，并已安装 Android SDK（compileSdk 34）。
 
+## 自动构建（CI）
+
+仓库配置了 GitHub Actions 工作流 [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml)：向 `main` / `master` 推送代码或创建 Pull Request 时会自动编译 Debug APK（JDK 17 + Android SDK 34 + Gradle 8.7），编译成功后可在 Actions 运行页面的 **Artifacts** 中下载 `dushu-debug-apk`。
+
+也可在 Actions 页面手动触发（workflow_dispatch）。
+
 ## 声明
 
 本项目仅用于学习与技术分析。原应用的版权归其原作者所有。

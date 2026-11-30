@@ -4,11 +4,16 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.view.WindowManager
+import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -25,8 +30,11 @@ import com.example.txtreader.ui.adapter.BookAdapter
 import com.example.txtreader.util.FileScanner
 import com.example.txtreader.util.PinyinUtils
 import com.example.txtreader.util.bookNameFromFileName
+import com.example.txtreader.util.isNightMode
 import com.example.txtreader.util.toast
 import kotlinx.coroutines.launch
+import java.io.File
+import java.io.FileOutputStream
 
 class MainActivity : AppCompatActivity() {
 
@@ -44,10 +52,26 @@ class MainActivity : AppCompatActivity() {
         if (result.values.all { it }) loadBooks() else toast(R.string.permission_needed)
     }
 
+    // 顶部背景图选择：选择图片 / 还原系统图片，均走此回调
+    private val pickTopImage = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val path = copyToApp(uri, "top_image.jpg")
+            prefs.topPicturePath = path
+            applyTopImage()
+            toast(R.string.select_image)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        // 必须在 super.onCreate 之前设置主题，明暗切换靠 recreate 生效
+        applyThemeBeforeCreate()
+
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // 沉浸式：隐藏状态栏，内容延伸到状态栏区域
+        setupImmersiveStatusBar()
 
         repo = BookRepository(this)
         prefs = PreferencesManager(this)
@@ -57,11 +81,48 @@ class MainActivity : AppCompatActivity() {
         binding.toolbar.setNavigationOnClickListener { binding.drawerLayout.openDrawer(GravityCompat.START) }
 
         setupViews()
+        applyTopImage()
+        applyTopText()
+
         if (hasStoragePermission()) loadBooks() else requestPerm.launch(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
                 arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
             else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE)
         )
+    }
+
+    /** 根据夜间模式设置主题（在 super.onCreate 前调用） */
+    private fun applyThemeBeforeCreate() {
+        setTheme(if (this.isNightMode()) R.style.Theme_Dushu_NoActionBar_Night else R.style.Theme_Dushu_NoActionBar)
+    }
+
+    /** 隐藏状态栏：让顶部图片延伸到状态栏区域（沉浸模式） */
+    private fun setupImmersiveStatusBar() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            window.apply {
+                // 状态栏透明，内容绘制到状态栏下方
+                statusBarColor = android.graphics.Color.TRANSPARENT
+                decorView.systemUiVisibility = (
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                )
+            }
+        } else {
+            window.setFlags(
+                WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                WindowManager.LayoutParams.FLAG_FULLSCREEN
+            )
+        }
+        // 顶部图片区域顶部留出状态栏高度，避免文字被状态栏遮挡
+        binding.topBanner.post {
+            val statusBarHeight = getStatusBarHeight()
+            binding.topBanner.setPadding(0, statusBarHeight, 0, 0)
+        }
+    }
+
+    private fun getStatusBarHeight(): Int {
+        val id = resources.getIdentifier("status_bar_height", "dimen", "android")
+        return if (id > 0) resources.getDimensionPixelSize(id) else 0
     }
 
     private fun setupViews() {
@@ -71,28 +132,108 @@ class MainActivity : AppCompatActivity() {
 
         binding.fabImport.setOnClickListener { showImportMenu() }
 
+        // 明暗切换菜单标题随当前模式变化
+        binding.navView.menu.findItem(R.id.nav_day_night)?.title =
+            getString(if (this.isNightMode()) R.string.day_mode else R.string.night_mode)
+
         binding.navView.setNavigationItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_import -> showImportMenu()
                 R.id.nav_settings -> startActivity(Intent(this, BookSettingActivity::class.java))
+                R.id.nav_day_night -> toggleDayNight()
                 R.id.nav_about -> showAbout()
             }
             binding.drawerLayout.closeDrawers()
             true
         }
 
-        binding.topBanner.setOnClickListener { editTopText() }
-        binding.topImage.setOnClickListener { pickTopImage.launch(arrayOf("image/*")) }
+        // 换图：点击图片弹出「选择操作」
+        binding.topImage.setOnClickListener { showImageOptions() }
+        // 换字：点击文字进入编辑态
+        binding.topTextLabel.setOnClickListener { startEditTopText() }
+        binding.topText.setOnClickListener { }
+        binding.topTextDone.setOnClickListener { finishEditTopText() }
     }
 
-    private val pickTopImage = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            val path = copyToApp(uri, "top_image")
-            prefs.topPicturePath = path
-            binding.topImage.setImageURI(uri)
+    // ---------- 换图 ----------
+    private fun showImageOptions() {
+        val items = arrayOf(getString(R.string.select_image), getString(R.string.restore_image), getString(R.string.cancel))
+        AlertDialog.Builder(this)
+            .setTitle(R.string.select_operation)
+            .setItems(items) { _, which ->
+                when (which) {
+                    0 -> pickTopImage.launch(arrayOf("image/*"))
+                    1 -> restoreDefaultImage()
+                    2 -> { /* 取消 */ }
+                }
+            }
+            .show()
+    }
+
+    private fun restoreDefaultImage() {
+        prefs.topPicturePath = ""
+        applyTopImage()
+        toast(R.string.restore_image)
+    }
+
+    private fun applyTopImage() {
+        val path = prefs.topPicturePath
+        if (path.isNotBlank() && File(path).exists()) {
+            runCatching {
+                binding.topImage.setImageBitmap(decodeSampledBitmap(path))
+            }.onFailure { binding.topImage.setImageResource(R.drawable.top_default) }
+        } else {
+            binding.topImage.setImageResource(R.drawable.top_default)
         }
     }
 
+    /** 按 View 尺寸缩放解码，避免大图 OOM */
+    private fun decodeSampledBitmap(path: String): Bitmap {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(path, bounds)
+        val targetW = maxOf(1, binding.topImage.width)
+        val targetH = maxOf(1, binding.topImage.height)
+        val scale = maxOf(bounds.outWidth / targetW, bounds.outHeight / targetH, 1)
+        return BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = scale })
+            ?: throw IllegalArgumentException("无法解码图片")
+    }
+
+    // ---------- 换字 ----------
+    private fun startEditTopText() {
+        binding.topEditPanel.visibility = View.VISIBLE
+        binding.topTextLabel.visibility = View.GONE
+        binding.topText.setText(prefs.topText.ifBlank { getString(R.string.rest_eyes) })
+        binding.topText.requestFocus()
+        binding.topText.setSelection(binding.topText.text?.length ?: 0)
+    }
+
+    private fun finishEditTopText() {
+        val text = binding.topText.text.toString()
+        prefs.topText = text
+        binding.topTextLabel.text = text.ifBlank { getString(R.string.rest_eyes) }
+        binding.topEditPanel.visibility = View.GONE
+        binding.topTextLabel.visibility = View.VISIBLE
+        hideKeyboard()
+    }
+
+    private fun applyTopText() {
+        binding.topTextLabel.text = prefs.topText.ifBlank { getString(R.string.rest_eyes) }
+    }
+
+    private fun hideKeyboard() {
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+        imm.hideSoftInputFromWindow(binding.topText.windowToken, 0)
+    }
+
+    // ---------- 明暗切换 ----------
+    private fun toggleDayNight() {
+        val night = !this.isNightMode()
+        prefs.timeMode = if (night) 1 else 0
+        // 重新创建 Activity 以应用新主题
+        recreate()
+    }
+
+    // ---------- 书架与导入 ----------
     private fun hasStoragePermission(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
             ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED
@@ -110,7 +251,7 @@ class MainActivity : AppCompatActivity() {
                 allBooks = reading
             }
             adapter.submit(allBooks)
-            binding.emptyHint.visibility = if (allBooks.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
+            binding.emptyHint.visibility = if (allBooks.isEmpty()) View.VISIBLE else View.GONE
         }
     }
 
@@ -133,7 +274,7 @@ class MainActivity : AppCompatActivity() {
                 val name = uri.lastPathSegment?.bookNameFromFileName() ?: "未命名"
                 val path = copyToApp(uri, name + ".txt")
                 val book = Book(
-                    name = name, path = path, length = java.io.File(path).length(),
+                    name = name, path = path, length = File(path).length(),
                     firstLetter = PinyinUtils.firstLetter(name),
                     lastModifyTime = "", opened = true
                 )
@@ -147,24 +288,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun copyToApp(uri: Uri, name: String): String {
-        val dir = java.io.File(filesDir, "books").apply { mkdirs() }
-        val out = java.io.File(dir, name)
+        val dir = File(filesDir, "books").apply { mkdirs() }
+        val out = File(dir, name)
         contentResolver.openInputStream(uri).use { input ->
-            java.io.FileOutputStream(out).use { output -> input?.copyTo(output) }
+            FileOutputStream(out).use { output -> input?.copyTo(output) }
         }
         return out.absolutePath
-    }
-
-    private fun editTopText() {
-        val input = android.widget.EditText(this).apply { setText(prefs.topText) }
-        AlertDialog.Builder(this)
-            .setTitle(R.string.file_list_mode)
-            .setView(input)
-            .setPositiveButton(R.string.done) { _, _ ->
-                prefs.topText = input.text.toString()
-                binding.topText.text = input.text.toString().ifBlank { getString(R.string.rest_eyes) }
-            }
-            .show()
     }
 
     private fun showAbout() {
@@ -194,7 +323,7 @@ class MainActivity : AppCompatActivity() {
         if (requestCode == REQ_FILE_SELECT && resultCode == Activity.RESULT_OK) {
             val path = data?.getStringExtra("path")
             if (path != null) {
-                val f = java.io.File(path)
+                val f = File(path)
                 val name = f.name.bookNameFromFileName()
                 lifecycleScope.launch {
                     val book = Book(name = name, path = path, length = f.length(),
@@ -221,10 +350,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        binding.topText.text = prefs.topText.ifBlank { getString(R.string.rest_eyes) }
-        if (prefs.topPicturePath.isNotBlank()) {
-            runCatching { binding.topImage.setImageURI(Uri.parse(prefs.topPicturePath)) }
-        }
+        applyTopText()
+        applyTopImage()
     }
 
     companion object { const val REQ_FILE_SELECT = 1001 }

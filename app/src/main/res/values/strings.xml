@@ -16,6 +16,7 @@
     <string name="imported_count">共导入 %1$s 个文件</string>
     <string name="no_files_to_import">没有可导入的文件了</string>
     <string name="select_operation">选择操作</string>
+    <string name="cancel">取消</string>
     <string name="select_all">全选</string>
     <string name="cancel_select_all">取消全选</string>
     <string name="please_select_file">请先选择文件</string>

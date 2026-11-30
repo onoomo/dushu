@@ -71,6 +71,11 @@ class PreferencesManager(context: Context) {
             .apply()
     }
 
+    /** 明暗模式：0 白天，1 夜间（与原版 time_mode 键一致） */
+    var timeMode: Int
+        get() = readerPrefs.getInt("time_mode", 0)
+        set(value) = readerPrefs.edit().putInt("time_mode", value).apply()
+
     var topText: String
         get() = topPrefs.getString("main_top_text", "") ?: ""
         set(value) = topPrefs.edit().putString("main_top_text", value).apply()

@@ -3,6 +3,10 @@ package com.example.txtreader.util
 import android.content.Context
 import android.widget.Toast
 
+/** 是否处于夜间模式：与原版及阅读页一致，time_mode == 1 表示夜间 */
+fun Context.isNightMode(): Boolean =
+    getSharedPreferences("reader_settings", Context.MODE_PRIVATE).getInt("time_mode", 0) == 1
+
 fun Context.toast(text: CharSequence, duration: Int = Toast.LENGTH_SHORT) {
     Toast.makeText(this, text, duration).show()
 }

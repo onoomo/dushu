@@ -7,9 +7,19 @@
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
     </style>
 
-    <style name="Theme.Dushu.NoActionBar">
+    <style name="Theme.Dushu.NoActionBar" parent="Theme.Dushu">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- 夜间主题：深色背景 + 深色系统栏 -->
+    <style name="Theme.Dushu.NoActionBar.Night" parent="Theme.Dushu.NoActionBar">
+        <item name="colorPrimary">@color/reader_bg_night</item>
+        <item name="colorPrimaryDark">@color/reader_bg_night</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/reader_bg_night</item>
+        <item name="android:textColorPrimary">@color/reader_text_night</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
     <style name="Theme.Dushu.Popup" parent="Theme.MaterialComponents.Light.Dialog.Alert" />

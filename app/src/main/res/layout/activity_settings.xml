@@ -11,18 +11,54 @@
 
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/reading_settings" android:textStyle="bold" android:textSize="18sp" android:layout_marginBottom="12dp" />
 
-        <SeekBar android:id="@+id/seekTextSize" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="40" />
+        <!-- 字号 -->
         <TextView android:id="@+id/textSizeLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/font_size" />
+        <SeekBar android:id="@+id/seekTextSize" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="40" />
 
-        <SeekBar android:id="@+id/seekLineSpacing" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="30" />
+        <!-- 行距 -->
         <TextView android:id="@+id/lineSpacingLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/line_spacing" android:layout_marginTop="8dp" />
+        <SeekBar android:id="@+id/seekLineSpacing" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="30" />
 
-        <SeekBar android:id="@+id/seekMargin" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="60" />
+        <!-- 段距 -->
+        <TextView android:id="@+id/paraSpacingLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paragraph_spacing" android:layout_marginTop="8dp" />
+        <SeekBar android:id="@+id/seekParaSpacing" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="80" />
+
+        <!-- 字距 -->
+        <TextView android:id="@+id/letterSpacingLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/letter_spacing" android:layout_marginTop="8dp" />
+        <SeekBar android:id="@+id/seekLetterSpacing" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="20" />
+
+        <!-- 边距 -->
         <TextView android:id="@+id/marginLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/margin" android:layout_marginTop="8dp" />
+        <SeekBar android:id="@+id/seekMargin" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="60" />
 
-        <Switch android:id="@+id/switchDayNight" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/night_mode" android:layout_marginTop="16dp" />
+        <!-- 背景方案 -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/background_color" android:layout_marginTop="16dp" android:textStyle="bold" />
+        <LinearLayout android:id="@+id/bgPresetRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp" />
+
+        <!-- 字体 -->
+        <Button android:id="@+id/btnFont" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/font" android:layout_marginTop="16dp" />
+
+        <Switch android:id="@+id/switchBold" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/text_bold" android:layout_marginTop="8dp" />
+        <Switch android:id="@+id/switchTraditional" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/traditional" />
+
+        <!-- 翻页模式 -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/page_anim_mode" android:layout_marginTop="16dp" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/pageAnimGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <RadioButton android:id="@+id/rbCover" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/page_cover" />
+            <RadioButton android:id="@+id/rbSimulation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/page_simulation" />
+            <RadioButton android:id="@+id/rbSlide" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/page_slide" />
+            <RadioButton android:id="@+id/rbScroll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/page_scroll" />
+        </RadioGroup>
+
+        <!-- 净化替换 -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/purify_replace" android:layout_marginTop="16dp" android:textStyle="bold" />
+        <Switch android:id="@+id/switchClean" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/clean_enable" />
+        <Button android:id="@+id/btnReplaceRules" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/manage_rules" />
+
+        <!-- 其他 -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/switch_settings" android:layout_marginTop="16dp" android:textStyle="bold" />
+        <Switch android:id="@+id/switchDayNight" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/night_mode" android:layout_marginTop="8dp" />
         <Switch android:id="@+id/switchAuto" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/auto_day_night" />
         <Switch android:id="@+id/switchPageAnim" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/page_anim" />
-        <Switch android:id="@+id/switchPageWay" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/page_vertical" />
     </LinearLayout>
 </ScrollView>

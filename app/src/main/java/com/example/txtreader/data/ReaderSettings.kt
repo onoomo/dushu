@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 
 /**
  * 阅读设置，键值与原版 reader_settings / main_top_pref 完全一致，
- * 保证与原版数据兼容。
+ * 保证与原版数据兼容。新增字段用于「高度自定义 / 净化替换 / 翻页模式」。
  */
 data class ReaderSettings(
     var textSize: Float = 20f,
@@ -23,7 +23,24 @@ data class ReaderSettings(
     var autoDayNight: Boolean = false,
     var pageAnimSwitch: Boolean = true,
     var pageWay: Int = 0,               // 0 左右, 1 上下
-    var lastTimeModeChangeDate: String = ""
+    var lastTimeModeChangeDate: String = "",
+    // —— 高度自定义 ——
+    var textBold: Boolean = false,      // 字体加粗
+    var traditional: Boolean = false,   // 简繁转换（正文转繁体）
+    var bgPreset: Int = 0,              // 预设背景方案索引
+    // —— 翻页模式 —— 0 覆盖, 1 仿真, 2 滑动, 3 滚动
+    var pageAnim: Int = 0,
+    // —— 净化替换 ——
+    var cleanEnabled: Boolean = false   // 是否启用净化替换
+)
+
+val BG_PRESETS = intArrayOf(
+    0xFFE6E6E6.toInt(), // 0 默认浅灰
+    0xFFF5E9D6.toInt(), // 1 羊皮纸
+    0xFFD6E8D0.toInt(), // 2 护眼绿
+    0xFFFFFFFF.toInt(), // 3 纯白
+    0xFF1A1A1A.toInt(), // 4 夜间黑
+    0xFF23272E.toInt()  // 5 深蓝灰
 )
 
 class PreferencesManager(context: Context) {
@@ -48,7 +65,12 @@ class PreferencesManager(context: Context) {
         autoDayNight = readerPrefs.getBoolean("auto_day_night_switch", false),
         pageAnimSwitch = readerPrefs.getBoolean("page_anim_switch", true),
         pageWay = readerPrefs.getInt("page_way", 0),
-        lastTimeModeChangeDate = readerPrefs.getString("last_time_mode_change_date", "") ?: ""
+        lastTimeModeChangeDate = readerPrefs.getString("last_time_mode_change_date", "") ?: "",
+        textBold = readerPrefs.getBoolean("reader_text_bold", false),
+        traditional = readerPrefs.getBoolean("reader_traditional", false),
+        bgPreset = readerPrefs.getInt("reader_bg_preset", 0),
+        pageAnim = readerPrefs.getInt("reader_page_anim", 0),
+        cleanEnabled = readerPrefs.getBoolean("reader_clean_enabled", false)
     )
 
     fun saveReaderSettings(s: ReaderSettings) {
@@ -68,6 +90,11 @@ class PreferencesManager(context: Context) {
             .putBoolean("page_anim_switch", s.pageAnimSwitch)
             .putInt("page_way", s.pageWay)
             .putString("last_time_mode_change_date", s.lastTimeModeChangeDate)
+            .putBoolean("reader_text_bold", s.textBold)
+            .putBoolean("reader_traditional", s.traditional)
+            .putInt("reader_bg_preset", s.bgPreset)
+            .putInt("reader_page_anim", s.pageAnim)
+            .putBoolean("reader_clean_enabled", s.cleanEnabled)
             .apply()
     }
 
@@ -91,4 +118,9 @@ class PreferencesManager(context: Context) {
     var firstTimeRead: Boolean
         get() = topPrefs.getBoolean("if_first_time_read", true)
         set(value) = topPrefs.edit().putBoolean("if_first_time_read", value).apply()
+
+    // —— 净化替换规则 ——
+    var replaceRulesRaw: String
+        get() = readerPrefs.getString("reader_replace_rules", "") ?: ""
+        set(value) = readerPrefs.edit().putString("reader_replace_rules", value).apply()
 }

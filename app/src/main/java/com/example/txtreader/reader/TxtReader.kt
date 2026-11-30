@@ -1,6 +1,9 @@
 package com.example.txtreader.reader
 
 import android.graphics.Paint
+import com.example.txtreader.data.ReplaceRule
+import com.example.txtreader.util.ChineseConverter
+import com.example.txtreader.util.TextCleaner
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -48,8 +51,15 @@ class TxtReader(
     private var pages: List<Page> = emptyList()
     private var currentPage = 0
 
-    /** 载入文件正文并检测编码 */
-    suspend fun load(): Boolean = withContext(Dispatchers.IO) {
+    /**
+     * 载入文件正文并检测编码。
+     * @param rules 净化替换规则（仅 cleanEnabled 时非空）
+     * @param traditional 是否把正文转为繁体
+     */
+    suspend fun load(
+        rules: List<ReplaceRule> = emptyList(),
+        traditional: Boolean = false
+    ): Boolean = withContext(Dispatchers.IO) {
         runCatching {
             charsetName = CharsetDetector.detect(file)
             val cs: Charset = CharsetDetector.charsetOf(charsetName)
@@ -59,6 +69,11 @@ class TxtReader(
             fullText = String(bytes, cs)
             // 去掉 BOM 字符
             if (fullText.isNotEmpty() && fullText[0] == '\uFEFF') fullText = fullText.substring(1)
+            // 净化替换：去广告 / 替换正文
+            if (rules.isNotEmpty()) fullText = TextCleaner.clean(fullText, rules)
+            // 简繁转换：正文转繁体
+            if (traditional) fullText = ChineseConverter.toTraditional(fullText)
+            // 处理后再识别章节，保证章节偏移与净化后的正文一致
             chapters = ChapterDetector.detect(fullText)
             true
         }.getOrElse { false }

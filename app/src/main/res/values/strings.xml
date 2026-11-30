@@ -110,4 +110,34 @@
     <string name="version">V %1$s</string>
     <string name="done">完成</string>
     <string name="more">更多设置</string>
+
+    <!-- 高度自定义 -->
+    <string name="text_bold">字体加粗</string>
+    <string name="traditional">繁体显示（简转繁）</string>
+    <string name="page_anim_mode">翻页模式</string>
+    <string name="page_cover">覆盖</string>
+    <string name="page_simulation">仿真</string>
+    <string name="page_slide">滑动</string>
+    <string name="page_scroll">滚动</string>
+
+    <!-- 净化替换 -->
+    <string name="purify_replace">净化替换</string>
+    <string name="clean_enable">启用净化替换（去广告）</string>
+    <string name="manage_rules">管理替换规则</string>
+    <string name="add_rule">＋ 添加规则</string>
+    <string name="edit">编辑</string>
+    <string name="enable_rule">启用</string>
+    <string name="disable_rule">停用</string>
+    <string name="rule_pattern_hint">要替换的内容（支持正则）</string>
+    <string name="rule_replacement_hint">替换为（可留空即删除）</string>
+    <string name="use_regex">使用正则表达式</string>
+
+    <string-array name="bg_preset_names">
+        <item>默认</item>
+        <item>羊皮纸</item>
+        <item>护眼</item>
+        <item>纯白</item>
+        <item>夜间</item>
+        <item>深灰</item>
+    </string-array>
 </resources>

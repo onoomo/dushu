@@ -18,7 +18,9 @@ import androidx.lifecycle.lifecycleScope
 import com.example.txtreader.R
 import com.example.txtreader.data.BookRepository
 import com.example.txtreader.data.PreferencesManager
+import com.example.txtreader.data.ReplaceRule
 import com.example.txtreader.data.ReaderSettings
+import com.example.txtreader.util.TextCleaner
 import com.example.txtreader.databinding.ActivityReadBinding
 import com.example.txtreader.reader.TxtReader
 import com.example.txtreader.util.toast
@@ -33,6 +35,9 @@ class ReadActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var reader: TxtReader
     private var bookPath = ""
     private var bookName = ""
+    // 记录加载正文时的净化/简繁状态，设置页返回后据此判断是否需要重新载入
+    private var loadedClean = false
+    private var loadedTraditional = false
 
     private var sensorManager: SensorManager? = null
     private var accelerometer: Sensor? = null
@@ -102,8 +107,15 @@ class ReadActivity : AppCompatActivity(), SensorEventListener {
             val f = java.io.File(bookPath)
             if (!f.exists()) { toast(getString(R.string.book_not_exists, bookName)); finish(); return@launch }
             reader = TxtReader(f, settingsProvider)
-            val ok = reader.load()
+            // 净化替换 + 简繁转换：仅在启用时应用
+            val activeRules = if (settings.cleanEnabled) {
+                val saved = ReplaceRule.deserialize(prefs.replaceRulesRaw)
+                if (saved.isEmpty()) TextCleaner.DEFAULT_RULES else saved
+            } else emptyList()
+            val ok = reader.load(activeRules, settings.traditional)
             if (!ok) { toast("文件读取失败"); finish(); return@launch }
+            loadedClean = settings.cleanEnabled
+            loadedTraditional = settings.traditional
 
             binding.readerView.reader = reader
             repaginate()
@@ -112,6 +124,27 @@ class ReadActivity : AppCompatActivity(), SensorEventListener {
             if (saved != null && saved.progress > 0) reader.seekToProgress(saved.progress)
             binding.readerView.refresh()
 
+            applyTheme()
+        }
+    }
+
+    /** 设置页返回后，净化/简繁变化导致正文改变时重新载入并尽量保留进度 */
+    private fun reloadContent() {
+        lifecycleScope.launch {
+            val f = java.io.File(bookPath)
+            if (!f.exists()) return@launch
+            val progress = reader.getProgress()
+            val activeRules = if (settings.cleanEnabled) {
+                val saved = ReplaceRule.deserialize(prefs.replaceRulesRaw)
+                if (saved.isEmpty()) TextCleaner.DEFAULT_RULES else saved
+            } else emptyList()
+            val ok = reader.load(activeRules, settings.traditional)
+            loadedClean = settings.cleanEnabled
+            loadedTraditional = settings.traditional
+            if (!ok) return@launch
+            repaginate()
+            reader.seekToProgress(progress)
+            binding.readerView.refresh()
             applyTheme()
         }
     }
@@ -250,7 +283,17 @@ class ReadActivity : AppCompatActivity(), SensorEventListener {
     override fun onResume() {
         super.onResume()
         accelerometer?.let { sensorManager?.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL) }
-        applyTheme()
+        if (::reader.isInitialized) {
+            // 从设置页返回：重新载入设置
+            settings = prefs.loadReaderSettings()
+            // 净化/简繁状态变了要重新处理正文，再重新分页
+            if (settings.cleanEnabled != loadedClean || settings.traditional != loadedTraditional) {
+                reloadContent()
+            } else {
+                applyTheme()
+                repaginate()
+            }
+        }
     }
 
     override fun onDestroy() {

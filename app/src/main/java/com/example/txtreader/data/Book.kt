@@ -1,15 +1,11 @@
 package com.example.txtreader.data
 
-import android.os.Parcelable
-import kotlinx.parcelize.Parcelize
-
 /**
  * 书籍信息。
  *
  * 对应原版 com.example.txtreader.model.d（Serializable），
  * 字段来自数据库 allBookList / bookList 两张表。
  */
-@Parcelize
 data class Book(
     var id: Long = 0,
     /** 书名（去掉 .txt 后缀的文件名） */
@@ -42,4 +38,4 @@ data class Book(
     var parentPath: String = "",
     /** SD 卡根目录 */
     var sdRoot: String = ""
-) : Parcelable
+)

@@ -25,14 +25,10 @@ jobs:
           java-version: '17'
           distribution: temurin
 
-      # GitHub 托管的 ubuntu-latest 已预装 Android SDK（含 platform 34 与 build-tools）
-      - name: 检查 Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          sdkmanager --version
-          yes | sdkmanager --licenses > /dev/null || true
+      # GitHub 托管的 ubuntu-latest 已预装 Android SDK 并设置 ANDROID_HOME，
+      # Android Gradle 插件会直接从环境变量读取，无需手动安装。
 
-      - name: 缓存 Gradle
+      - name: 缓存并配置 Gradle
         uses: gradle/actions/setup-gradle@v3
 
       - name: 赋予 gradlew 执行权限

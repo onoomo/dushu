@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a">Navigate home</string>
+    <string name="b">%1$s, %2$s</string>
+    <string name="c">%1$s, %2$s, %3$s</string>
+    <string name="d">Navigate up</string>
+    <string name="e">More options</string>
+    <string name="f">Done</string>
+    <string name="g">See all</string>
+    <string name="h">Choose an app</string>
+    <string name="i">OFF</string>
+    <string name="j">ON</string>
+    <string name="k">Search…</string>
+    <string name="l">Clear query</string>
+    <string name="m">Search query</string>
+    <string name="n">Search</string>
+    <string name="o">Submit query</string>
+    <string name="p">Voice search</string>
+    <string name="q">Share with</string>
+    <string name="r">Share with %s</string>
+    <string name="s">Collapse</string>
+    <string name="t">999+</string>
+    <string name="u">关于</string>
+    <string name="v">文件载入中，请稍后</string>
+    <string name="w">全选</string>
+    <string name="x">已在阅读列表</string>
+    <string name="y">"这是一个只支持txt文件的小清新（误）app！
+使用帮助：
+首页，点击顶部图片和文字可以进行编辑
+阅读界面，摇一摇或者点击菜单区域可以唤出设置菜单
+菜单区域上下滑动可调整亮度
+菜单区域向右滑可调出章节列表
+反馈请发邮件或者评论或者加群
+崩溃反馈请记得带上错误日志
+群号：215782148"</string>
+    <string name="z">简单读书</string>
+    <string name="a0">android.support.design.widget.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="a1">应用信息</string>
+    <string name="a2">日夜模式智能切换</string>
+    <string name="a3">关</string>
+    <string name="a4">背景色</string>
+    <string name="a5">↑↓</string>
+    <string name="a6">亮-</string>
+    <string name="a7">亮+</string>
+    <string name="a8">在菜单区域上下滑动可以调整亮度</string>
+    <string name="a9">亮度</string>
+    <string name="a_">取消全选</string>
+    <string name="aa">章节</string>
+    <string name="ab">章-</string>
+    <string name="ac">章+</string>
+    <string name="ad">%1$d / %2$d</string>
+    <string name="ae">请先选择文件</string>
+    <string name="af">选择操作</string>
+    <string name="ag">选择图片</string>
+    <string name="ah">已复制邮箱地址</string>
+    <string name="ai">文本复制成功</string>
+    <string name="aj">关闭应用</string>
+    <string name="ak">错误日志</string>
+    <string name="al">错误信息</string>
+    <string name="am">关闭</string>
+    <string name="an">已复制错误信息</string>
+    <string name="ao">复制信息</string>
+    <string name="ap">错误日志</string>
+    <string name="aq">错误错误错误，方便的话请复制错误日志反馈给开发者，谢谢</string>
+    <string name="ar">重启应用</string>
+    <string name="as">未知异常</string>
+    <string name="at">MM月dd日</string>
+    <string name="au">白天模式</string>
+    <string name="av">删除</string>
+    <string name="aw">共删除%1$s个文件(会删除源文件)</string>
+    <string name="ax">确认删除此书吗？</string>
+    <string name="ay">同时删除源文件失败</string>
+    <string name="az">同时删除源文件</string>
+    <string name="b0">同时删除源文件成功</string>
+    <string name="b1">删除成功</string>
+    <string name="b2">【简单读书app使用反馈】</string>
+    <string name="b3">邮件反馈</string>
+    <string name="b4">完成</string>
+    <string name="b5">摇一摇或者点击菜单区域可以唤出设置菜单</string>
+    <string name="b6">系统亮度</string>
+    <string name="b7">导入</string>
+    <string name="b8">共导入%1$s个文件</string>
+    <string name="b9">导入成功</string>
+    <string name="b_">请选择导入方式</string>
+    <string name="ba">导入中，请稍后</string>
+    <string name="bb">寡人已阅</string>
+    <string name="bc">行距</string>
+    <string name="bd">距-</string>
+    <string name="be">距+</string>
+    <string name="bf">"    文件列表模式"</string>
+    <string name="bg">点击顶部图片和文字可以进行编辑</string>
+    <string name="bh">身体和灵魂总有一个要在路上</string>
+    <string name="bi">边距</string>
+    <string name="bj">黑夜</string>
+    <string name="bk">517627220@qq.com</string>
+    <string name="bl">夜间模式</string>
+    <string name="bm">未找到相关程序</string>
+    <string name="bn">%1$s这本书不存在</string>
+    <string name="bo">没有可导入的文件了</string>
+    <string name="bp">当前文章没有设置章节或者章节未完全加载</string>
+    <string name="bq">请安装TTS辅助应用以支持中文朗读</string>
+    <string name="br">不存在SD卡</string>
+    <string name="bs">SD卡中没有文件</string>
+    <string name="bt">此app是用于阅读本地txt文件的，必须有读取内存卡的权限，请先授权</string>
+    <string name="bu">&lt;font color=\"red\">没有字体，请下载ttf字体文件并保存至%1$s&lt;/font></string>
+    <string name="bv">如果你想要通过简单读书调整亮度，请授权这个权限</string>
+    <string name="bw">其他设置</string>
+    <string name="bx">翻页动画</string>
+    <string name="by">左右翻页模式</string>
+    <string name="bz">左右</string>
+    <string name="c0">上下</string>
+    <string name="c1">段距</string>
+    <string name="c2">当前图片尺寸太小，可能影响显示效果</string>
+    <string name="c3">进度</string>
+    <string name="c4">还原系统图片</string>
+    <string name="c5">"    文件夹模式"</string>
+    <string name="c6">设置</string>
+    <string name="c7">白天</string>
+    <string name="c8">开关设置</string>
+    <string name="c9">字距</string>
+    <string name="c_">字体色</string>
+    <string name="ca">字号</string>
+    <string name="cb">字-</string>
+    <string name="cc">字+</string>
+    <string name="cd">去评价</string>
+    <string name="ce">共%1$s个文件</string>
+    <string name="cf">字体</string>
+    <string name="cg">V %1$s</string>
+    <string name="ch">让你的眼睛休息下吧！</string>
+</resources>

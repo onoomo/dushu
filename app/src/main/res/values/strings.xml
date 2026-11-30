@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">简单读书</string>
+    <string name="about">关于</string>
+    <string name="app_info">应用信息</string>
+    <string name="about_desc">这是一个只支持 txt 文件的小清新阅读 App。\n\n使用帮助：\n• 首页点击顶部图片和文字可以进行编辑\n• 阅读界面摇一摇或点击菜单区域唤出设置菜单\n• 菜单区域上下滑动可调整亮度\n• 菜单区域向右滑可调出章节列表</string>
+    <string name="feedback_email">517627220@qq.com</string>
+    <string name="feedback_subject">【简单读书app使用反馈】</string>
+    <string name="feedback_copied">已复制邮箱地址</string>
+    <string name="rate_app">去评价</string>
+
+    <string name="import_books">导入</string>
+    <string name="import_from">请选择导入方式</string>
+    <string name="importing">导入中，请稍后</string>
+    <string name="import_success">导入成功</string>
+    <string name="imported_count">共导入 %1$s 个文件</string>
+    <string name="no_files_to_import">没有可导入的文件了</string>
+    <string name="select_operation">选择操作</string>
+    <string name="select_all">全选</string>
+    <string name="cancel_select_all">取消全选</string>
+    <string name="please_select_file">请先选择文件</string>
+    <string name="selected_count">共 %1$s 个文件</string>
+    <string name="in_reading_list">已在阅读列表</string>
+
+    <string name="delete">删除</string>
+    <string name="confirm_delete">确认删除此书吗？</string>
+    <string name="delete_success">删除成功</string>
+    <string name="delete_with_source">同时删除源文件</string>
+    <string name="delete_with_source_success">同时删除源文件成功</string>
+    <string name="delete_with_source_fail">同时删除源文件失败</string>
+    <string name="deleted_count">共删除 %1$s 个文件(会删除源文件)</string>
+
+    <string name="search">搜索</string>
+    <string name="search_hint">搜索书名或内容…</string>
+    <string name="search_query">搜索内容</string>
+    <string name="no_result">未找到相关内容</string>
+
+    <string name="file_list_mode">文件列表模式</string>
+    <string name="folder_mode">文件夹模式</string>
+    <string name="no_sdcard">不存在SD卡</string>
+    <string name="no_files_in_sdcard">SD卡中没有文件</string>
+    <string name="loading">文件载入中，请稍后</string>
+    <string name="permission_needed">此app是用于阅读本地txt文件的，必须有读取内存卡的权限，请先授权</string>
+    <string name="brightness_permission">如果你想要通过简单读书调整亮度，请授权这个权限</string>
+
+    <string name="settings">设置</string>
+    <string name="reading_settings">阅读设置</string>
+    <string name="font_size">字号</string>
+    <string name="font_size_dec">字-</string>
+    <string name="font_size_inc">字+</string>
+    <string name="line_spacing">行距</string>
+    <string name="line_spacing_dec">距-</string>
+    <string name="line_spacing_inc">距+</string>
+    <string name="paragraph_spacing">段距</string>
+    <string name="letter_spacing">字距</string>
+    <string name="margin">边距</string>
+    <string name="font">字体</string>
+    <string name="font_color">字体色</string>
+    <string name="background_color">背景色</string>
+    <string name="brightness">亮度</string>
+    <string name="system_brightness">系统亮度</string>
+    <string name="brightness_dec">亮-</string>
+    <string name="brightness_inc">亮+</string>
+    <string name="brightness_tip">在菜单区域上下滑动可以调整亮度</string>
+
+    <string name="day_mode">白天模式</string>
+    <string name="night_mode">夜间模式</string>
+    <string name="day">白天</string>
+    <string name="night">黑夜</string>
+    <string name="auto_day_night">日夜模式智能切换</string>
+    <string name="on">ON</string>
+    <string name="off">OFF</string>
+    <string name="switch_settings">开关设置</string>
+    <string name="other_settings">其他设置</string>
+
+    <string name="page_anim">翻页动画</string>
+    <string name="page_way">左右翻页模式</string>
+    <string name="page_horizontal">左右</string>
+    <string name="page_vertical">上下</string>
+    <string name="menu_tip">摇一摇或者点击菜单区域可以唤出设置菜单</string>
+    <string name="rest_eyes">让你的眼睛休息下吧！</string>
+
+    <string name="chapter">章节</string>
+    <string name="chapter_dec">章-</string>
+    <string name="chapter_inc">章+</string>
+    <string name="chapter_progress">%1$d / %2$d</string>
+    <string name="chapter_not_loaded">当前文章没有设置章节或者章节未完全加载</string>
+    <string name="progress">进度</string>
+    <string name="no_chapter_hint">寡人已阅</string>
+    <string name="book_not_exists">%1$s 这本书不存在</string>
+
+    <string name="tts_not_installed">请安装TTS辅助应用以支持中文朗读</string>
+    <string name="copy_success">文本复制成功</string>
+    <string name="unknown_error">未知异常</string>
+    <string name="error_info">错误信息</string>
+    <string name="error_log">错误日志</string>
+    <string name="error_hint">错误错误错误，方便的话请复制错误日志反馈给开发者，谢谢</string>
+    <string name="copy_info">复制信息</string>
+    <string name="copied_error">已复制错误信息</string>
+    <string name="restart_app">重启应用</string>
+    <string name="close_app">关闭应用</string>
+    <string name="close">关闭</string>
+
+    <string name="select_image">选择图片</string>
+    <string name="restore_image">还原系统图片</string>
+    <string name="image_too_small">当前图片尺寸太小，可能影响显示效果</string>
+    <string name="no_font">没有字体，请下载 ttf 字体文件并保存至 %1$s</string>
+    <string name="version">V %1$s</string>
+    <string name="done">完成</string>
+    <string name="more">更多设置</string>
+</resources>

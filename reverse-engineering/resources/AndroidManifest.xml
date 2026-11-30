@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.txtreader" platformBuildVersionCode="23" platformBuildVersionName="6.0-2166767">
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <application android:allowBackup="true" android:icon="@mipmap/ic_launcher" android:label="@string/z" android:name="com.example.txtreader.MyApplication" android:supportsRtl="true" android:theme="@style/dq">
+        <activity android:label="@string/z" android:name="com.example.txtreader.MainActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.example.txtreader.ReadActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.example.txtreader.SearchTxtActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.example.txtreader.FileSelectActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.example.txtreader.BookSettingActivity" android:screenOrientation="portrait"/>
+        <provider android:authorities="com.example.txtreader" android:exported="false" android:name="com.example.txtreader.model.TxtReaderContentProvider"/>
+        <activity android:name="cat.ereza.customactivityoncrash.activity.DefaultErrorActivity" android:process=":error_activity" android:theme="@style/v"/>
+    </application>
+</manifest>

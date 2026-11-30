@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0D5661</color>
+    <color name="primary_dark">#093C44</color>
+    <color name="accent">#26A69A</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="reader_bg_day">#FFE6E6E6</color>
+    <color name="reader_text_day">#FF333333</color>
+    <color name="reader_bg_night">#FF1A1A1A</color>
+    <color name="reader_text_night">#FF9E9E9E</color>
+    <color name="divider">#1F000000</color>
+</resources>

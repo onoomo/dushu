@@ -10,13 +10,15 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.view.WindowManager
 import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.txtreader.R
@@ -46,8 +48,11 @@ class MainActivity : AppCompatActivity() {
         if (uris.isNotEmpty()) importUris(uris)
     }
 
-    private val requestPerm = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
-        if (result.values.all { it }) loadBooks() else toast(R.string.permission_needed)
+    // 启动时立即弹出系统权限申请对话框。权限只用于「扫描内存卡」；
+    // 明暗切换/换图/换字/SAF 导入都不依赖它，因此授权与否都正常进入书架，
+    // 拒绝后不再弹 toast 打扰，也不把主界面挡住。
+    private val requestPerm = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        loadBooks()
     }
 
     // 顶部背景图选择：选择图片 / 还原系统图片，均走此回调
@@ -78,11 +83,16 @@ class MainActivity : AppCompatActivity() {
         applyTopImage()
         applyTopText()
 
-        if (hasStoragePermission()) loadBooks() else requestPerm.launch(
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-                arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
-            else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-        )
+        // 启动即请求权限（弹出系统权限对话框）；已授权则直接加载书架
+        if (hasStoragePermission()) {
+            loadBooks()
+        } else {
+            requestPerm.launch(
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+                    arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
+                else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            )
+        }
     }
 
     /** 根据夜间模式设置主题（在 super.onCreate 前调用） */
@@ -90,33 +100,14 @@ class MainActivity : AppCompatActivity() {
         setTheme(if (this.isNightMode()) R.style.Theme_Dushu_NoActionBar_Night else R.style.Theme_Dushu_NoActionBar)
     }
 
-    /** 隐藏状态栏：让顶部图片延伸到状态栏区域（沉浸模式） */
+    /** 真正隐藏状态栏：内容延伸到屏幕顶端，状态栏图标完全不显示 */
     private fun setupImmersiveStatusBar() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            window.apply {
-                // 状态栏透明，内容绘制到状态栏下方
-                statusBarColor = android.graphics.Color.TRANSPARENT
-                decorView.systemUiVisibility = (
-                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                )
-            }
-        } else {
-            window.setFlags(
-                WindowManager.LayoutParams.FLAG_FULLSCREEN,
-                WindowManager.LayoutParams.FLAG_FULLSCREEN
-            )
-        }
-        // 顶部图片区域顶部留出状态栏高度，避免文字被状态栏遮挡
-        binding.topBanner.post {
-            val statusBarHeight = getStatusBarHeight()
-            binding.topBanner.setPadding(0, statusBarHeight, 0, 0)
-        }
-    }
-
-    private fun getStatusBarHeight(): Int {
-        val id = resources.getIdentifier("status_bar_height", "dimen", "android")
-        return if (id > 0) resources.getDimensionPixelSize(id) else 0
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.hide(WindowInsetsCompat.Type.statusBars())
+        // 从边缘滑动可临时唤出状态栏，松手后自动重新隐藏
+        controller.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
     }
 
     private fun setupViews() {

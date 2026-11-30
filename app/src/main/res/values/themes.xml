@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.Dushu" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+    <!-- 固定浅色基线，不跟随系统深色模式；白天模式由此保证为浅色 -->
+    <style name="Theme.Dushu" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
         <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/reader_bg_day</item>
+        <item name="android:textColorPrimary">@color/reader_text_day</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
     </style>
 
     <style name="Theme.Dushu.NoActionBar" parent="Theme.Dushu">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/reader_bg_day</item>
     </style>
 
     <!-- 夜间主题：深色背景 + 深色系统栏 -->

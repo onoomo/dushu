@@ -9,8 +9,6 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
 import android.widget.ImageView
@@ -76,10 +74,6 @@ class MainActivity : AppCompatActivity() {
         repo = BookRepository(this)
         prefs = PreferencesManager(this)
 
-        setSupportActionBar(binding.toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        binding.toolbar.setNavigationOnClickListener { binding.drawerLayout.openDrawer(GravityCompat.START) }
-
         setupViews()
         applyTopImage()
         applyTopText()
@@ -138,6 +132,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.navView.setNavigationItemSelectedListener { item ->
             when (item.itemId) {
+                R.id.nav_search -> startActivity(Intent(this, SearchTxtActivity::class.java))
                 R.id.nav_import -> showImportMenu()
                 R.id.nav_settings -> startActivity(Intent(this, BookSettingActivity::class.java))
                 R.id.nav_day_night -> toggleDayNight()
@@ -146,6 +141,9 @@ class MainActivity : AppCompatActivity() {
             binding.drawerLayout.closeDrawers()
             true
         }
+
+        // 左上角按钮打开侧边栏
+        binding.menuButton.setOnClickListener { binding.drawerLayout.openDrawer(GravityCompat.START) }
 
         // 换图：点击图片弹出「选择操作」
         binding.topImage.setOnClickListener { showImageOptions() }
@@ -332,20 +330,6 @@ class MainActivity : AppCompatActivity() {
                     repo.insertAll(book); repo.addToReadingList(book); loadBooks()
                 }
             }
-        }
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.main_menu, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.action_search -> {
-                startActivity(Intent(this, SearchTxtActivity::class.java)); true
-            }
-            else -> super.onOptionsItemSelected(item)
         }
     }
 

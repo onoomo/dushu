@@ -10,29 +10,15 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <com.google.android.material.appbar.AppBarLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:theme="@style/Theme.Dushu.NoActionBar">
-
-            <com.google.android.material.appbar.MaterialToolbar
-                android:id="@+id/toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                app:title="@string/app_name" />
-        </com.google.android.material.appbar.AppBarLayout>
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            android:orientation="vertical">
 
             <FrameLayout
                 android:id="@+id/topBanner"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:background="@color/primary">
+                android:layout_height="200dp">
 
                 <ImageView
                     android:id="@+id/topImage"
@@ -41,52 +27,63 @@
                     android:scaleType="centerCrop"
                     android:contentDescription="@string/app_name" />
 
-                <!-- 默认展示的文字，点击后切换为可编辑输入框 -->
+                <!-- 侧边栏入口按钮：左上角 -->
+                <ImageButton
+                    android:id="@+id/menuButton"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="16dp"
+                    android:background="@drawable/bg_menu_button"
+                    android:src="@drawable/ic_menu"
+                    android:padding="9dp"
+                    android:contentDescription="@string/nav_menu" />
+
+                <!-- 默认展示的文字，右下角小字；点击后切换为可编辑输入框 -->
                 <TextView
                     android:id="@+id/topTextLabel"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:gravity="center"
-                    android:paddingStart="24dp"
-                    android:paddingEnd="24dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="16dp"
+                    android:gravity="end"
                     android:shadowColor="#AA000000"
                     android:shadowDx="1"
                     android:shadowDy="1"
                     android:shadowRadius="3"
                     android:maxLines="2"
                     android:textColor="@android:color/white"
-                    android:textSize="16sp"
+                    android:textSize="12sp"
                     android:text="@string/rest_eyes" />
 
-                <!-- 编辑态：输入框 + 完成按钮 -->
+                <!-- 编辑态：右下角输入框 + 完成按钮 -->
                 <LinearLayout
                     android:id="@+id/topEditPanel"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="12dp"
                     android:orientation="vertical"
-                    android:gravity="center"
+                    android:gravity="end"
                     android:visibility="gone">
 
                     <EditText
                         android:id="@+id/topText"
-                        android:layout_width="match_parent"
+                        android:layout_width="200dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="24dp"
-                        android:layout_marginEnd="24dp"
                         android:background="@null"
-                        android:gravity="center"
+                        android:gravity="end"
                         android:maxLines="2"
                         android:textColor="@android:color/white"
-                        android:textSize="16sp"
+                        android:textSize="12sp"
                         android:text="@string/rest_eyes" />
 
                     <Button
                         android:id="@+id/topTextDone"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="2dp"
                         android:background="@android:color/transparent"
                         android:textColor="@android:color/white"
                         android:text="@string/done" />

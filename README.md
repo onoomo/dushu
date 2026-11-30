@@ -8,11 +8,12 @@
 
 | 模块 | 说明 |
 | --- | --- |
+| 首页自定义 | 点击顶部图片换图（选择图片 / 还原系统图片）、点击文字行内编辑、沉浸式隐藏状态栏 |
 | 书架 | 扫描本地 TXT、导入、删除（可同时删除源文件）、首字母排序 |
 | 阅读引擎 | 编码自动检测（UTF-8 / UTF-16LE/BE / GBK）、按页排版、章节识别、进度记录 |
 | 章节 | 8 类章节标题正则识别、章节跳转、进度条 |
 | 阅读设置 | 字号 / 行距 / 段距 / 字距 / 边距 / 字体 / 文字色 / 背景色 |
-| 主题 | 白天 / 夜间 / 自动切换、亮度调节（滑动手势） |
+| 主题 | 白天 / 夜间 / 自动切换、亮度调节（滑动手势）、侧边抽屉一键明暗切换 |
 | 交互 | 触摸翻页、摇一摇唤出菜单、右滑打开章节列表、音量键翻页 |
 | 搜索 | 按书名/正文内容搜索 |
 | 崩溃处理 | 捕获未处理异常、写日志、复制反馈、重启应用 |
@@ -65,11 +66,11 @@ APK 为 ARM 平台、targetSdk 23（Android 6.0）、签名 `SANNIO`。反编译
 ./gradlew assembleDebug
 ```
 
-> 仓库已包含 Gradle 8.7 Wrapper。首次运行会自动下载 Gradle 发行版，请确保网络通畅，并已安装 Android SDK（compileSdk 34）。
+> 仓库已包含 Gradle 9.9.3 Wrapper。首次运行会自动下载 Gradle 发行版，请确保网络通畅，并已安装 Android SDK（compileSdk 34）。项目使用 AGP 9.5.3（内置 Kotlin 支持，无需单独应用 Kotlin Android 插件）。
 
 ## 自动构建（CI）
 
-仓库配置了 GitHub Actions 工作流 [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml)：向 `main` / `master` 推送代码或创建 Pull Request 时会自动编译 Debug APK（JDK 17 + Android SDK 34 + Gradle 8.7），编译成功后可在 Actions 运行页面的 **Artifacts** 中下载 `dushu-debug-apk`。
+仓库配置了 GitHub Actions 工作流 [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml)：向 `main` / `master` 推送代码或创建 Pull Request 时会自动编译 Debug APK（JDK 17 + Android SDK 34 + Gradle 9.9.3），编译成功后可在 Actions 运行页面的 **Artifacts** 中下载 `dushu-debug-apk`。所有 Action 均使用 Node 24 版本，构建零警告。
 
 也可在 Actions 页面手动触发（workflow_dispatch）。
 

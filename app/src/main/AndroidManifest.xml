@@ -15,7 +15,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Dushu"
+        android:theme="@style/Theme.Dushu.NoActionBar"
         android:requestLegacyExternalStorage="true">
 
         <provider
@@ -58,6 +58,10 @@
             android:name=".ui.BookSettingActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.CrashReportActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

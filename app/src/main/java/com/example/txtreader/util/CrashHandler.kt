@@ -1,11 +1,11 @@
 package com.example.txtreader.util
 
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Process
+import com.example.txtreader.ui.CrashReportActivity
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -15,7 +15,12 @@ import java.util.Locale
 
 /**
  * 崩溃捕获（替代原版 cat.ereza.customactivityoncrash）。
- * 捕获未处理异常 -> 写入日志文件 -> 弹窗展示错误信息，可复制或重启应用。
+ *
+ * 捕获未处理异常 -> 写入日志文件 -> 启动 [CrashReportActivity] 展示错误堆栈。
+ *
+ * 注意：早期版本直接用 Application context 弹 SYSTEM_ALERT_WINDOW 悬浮窗，
+ * 在 Android 8+ 无悬浮窗权限时会二次抛 BadTokenException，导致「闪退且看不到任何提示」。
+ * 改用普通 Activity 展示，稳定可靠。
  */
 object CrashHandler {
 
@@ -30,7 +35,8 @@ object CrashHandler {
             throwable.printStackTrace(PrintWriter(sw))
             val log = buildLog(sw.toString())
             saveLog(log)
-            showCrashDialog(log)
+            showCrashReport(log)
+            // 交给系统默认处理器结束进程；若无则主动结束
             defaultHandler?.uncaughtException(thread, throwable)
                 ?: Process.killProcess(Process.myPid())
         }
@@ -58,26 +64,14 @@ object CrashHandler {
         }
     }
 
-    private fun showCrashDialog(log: String) {
+    private fun showCrashReport(log: String) {
         val ctx = appContext ?: return
-        val intent = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)
-        val msg = log.take(1200)
-        AlertDialog.Builder(ctx)
-            .setTitle("错误错误错误，方便的话请复制错误日志反馈给开发者，谢谢")
-            .setMessage(msg)
-            .setPositiveButton("重启应用") { _, _ ->
-                intent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                ctx.startActivity(intent)
-                Process.killProcess(Process.myPid())
+        runCatching {
+            val intent = Intent(ctx, CrashReportActivity::class.java).apply {
+                putExtra(CrashReportActivity.EXTRA_LOG, log.take(4000))
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             }
-            .setNegativeButton("关闭应用") { _, _ -> Process.killProcess(Process.myPid()) }
-            .setCancelable(false)
-            .create()
-            .apply {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) window?.setType(
-                    android.view.WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                )
-                show()
-            }
+            ctx.startActivity(intent)
+        }
     }
 }

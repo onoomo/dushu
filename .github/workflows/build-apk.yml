@@ -25,11 +25,12 @@ jobs:
           java-version: '17'
           distribution: temurin
 
-      - name: 设置 Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: 安装构建工具与平台
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      # GitHub 托管的 ubuntu-latest 已预装 Android SDK（含 platform 34 与 build-tools）
+      - name: 检查 Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          sdkmanager --version
+          yes | sdkmanager --licenses > /dev/null || true
 
       - name: 缓存 Gradle
         uses: gradle/actions/setup-gradle@v3
